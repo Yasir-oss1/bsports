@@ -1,80 +1,1573 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello, Deno</title>
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Moranga-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Moranga-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Recursive_Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="https://demo-styles.deno.deno.net/styles.css">
-  <style>
-    img {
-      display: inline-block;
-      vertical-align: middle;
-    }
-  </style>
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="title" content="Bsport - Nhà Cái Bsport Uy Tín Hàng Đầu Việt Nam">
+<meta name="description" content="Bsport là nền tảng giải trí thể thao trực tuyến hàng đầu. Link vào Bsport chính thức, khuyến mãi Bsport hấp dẫn, cá cược thể thao và casino đẳng cấp quốc tế.">
+<meta property="og:title" content="Bsport - Nhà Cái Thể Thao Trực Tuyến Đẳng Cấp">
+<meta property="og:description" content="Khám phá nhà cái bsport với hàng nghìn trận đấu mỗi ngày, casino trực tiếp, và khuyến mãi bsport độc quyền. Đăng ký ngay để nhận ưu đãi chào mừng.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bsport.vin/">
+<meta property="og:image" content="https://bsport.vin/og-image.jpg">
+<title>Bsport - Nhà Cái Bsport Uy Tín | Link Vào Bsport Chính Thức</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-primary: #020817;
+  --bg-secondary: #050f20;
+  --bg-card: rgba(8, 20, 45, 0.7);
+  --neon-blue: #00d4ff;
+  --neon-cyan: #00ffcc;
+  --neon-purple: #9b5de5;
+  --neon-pink: #f72585;
+  --gold: #ffd60a;
+  --text-primary: #e8f4fd;
+  --text-secondary: #8ba3c7;
+  --border-glow: rgba(0, 212, 255, 0.3);
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Exo 2', sans-serif;
+  --font-accent: 'Rajdhani', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--neon-cyan);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  mix-blend-mode: screen;
+  transition: transform 0.1s;
+  box-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(0,212,255,0.5);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transition: all 0.15s ease-out;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 2px; }
+
+/* CANVAS PARTICLES */
+#particles-canvas {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(2, 8, 23, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-glow);
+  transition: all 0.3s;
+}
+nav.scrolled {
+  padding: 0.7rem 2rem;
+  background: rgba(2, 8, 23, 0.98);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+  text-shadow: none;
+}
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-family: var(--font-accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+  background: var(--neon-cyan);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.nav-links a:hover { color: var(--neon-cyan); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+  color: white !important;
+  padding: 0.5rem 1.4rem;
+  border-radius: 4px;
+  font-weight: 700 !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(0,212,255,0.5); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 25px; height: 2px; background: var(--neon-cyan); border-radius: 2px; transition: all 0.3s; }
+
+/* SECTIONS GENERAL */
+section { position: relative; z-index: 1; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 5% 80px;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 70% 50%, rgba(0,212,255,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 20% 30%, rgba(155,93,229,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 80% 80%, rgba(0,255,204,0.05) 0%, transparent 60%);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  width: 100%; max-width: 1400px; margin: 0 auto;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(0,212,255,0.1);
+  border: 1px solid rgba(0,212,255,0.3);
+  border-radius: 50px;
+  padding: 0.4rem 1rem;
+  font-size: 0.75rem;
+  font-family: var(--font-accent);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  margin-bottom: 1.5rem;
+  animation: fadeInDown 0.8s ease both;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  background: var(--neon-cyan);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.9s 0.2s ease both;
+}
+.hero h1 .line1 { display: block; color: var(--text-primary); }
+.hero h1 .line2 {
+  display: block;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan), var(--neon-purple));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s linear infinite, fadeInUp 0.9s 0.3s ease both;
+}
+@keyframes gradientShift { to { background-position: 200% center; } }
+
+.hero p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 0.9s 0.4s ease both;
+}
+.hero-buttons {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: fadeInUp 0.9s 0.5s ease both;
+}
+.btn-primary {
+  padding: 0.9rem 2rem;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+  color: #020817;
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  border: none; border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,212,255,0.4); }
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-secondary {
+  padding: 0.9rem 2rem;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  border: 1px solid rgba(0,212,255,0.4);
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+.btn-secondary:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0,212,255,0.2);
+  transform: translateY(-3px);
+}
+
+/* DASHBOARD MOCKUP */
+.hero-visual {
+  position: relative;
+  animation: fadeInRight 1s 0.3s ease both;
+}
+.dashboard-wrap {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 60px rgba(0,212,255,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.dash-header {
+  display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;
+}
+.dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+.dash-dot.r { background: #ff5f57; }
+.dash-dot.y { background: #febc2e; }
+.dash-dot.g { background: #28c840; }
+.dash-title {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--neon-cyan);
+}
+.dash-matches { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1rem; }
+.match-row {
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(0,212,255,0.05);
+  border: 1px solid rgba(0,212,255,0.1);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.75rem;
+  font-family: var(--font-accent);
+}
+.match-teams { display: flex; align-items: center; gap: 0.5rem; color: var(--text-primary); font-weight: 600; }
+.match-vs { color: var(--neon-cyan); font-size: 0.65rem; }
+.match-odds { display: flex; gap: 0.4rem; }
+.odd-btn {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.odd-btn.blue { background: rgba(0,212,255,0.15); color: var(--neon-blue); border: 1px solid rgba(0,212,255,0.3); }
+.odd-btn.purple { background: rgba(155,93,229,0.15); color: var(--neon-purple); border: 1px solid rgba(155,93,229,0.3); }
+.odd-btn.green { background: rgba(0,255,204,0.15); color: var(--neon-cyan); border: 1px solid rgba(0,255,204,0.3); }
+.odd-btn:hover { transform: scale(1.05); }
+.dash-live-badge {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-size: 0.6rem; font-family: var(--font-accent); font-weight: 700;
+  color: var(--neon-pink); letter-spacing: 1px;
+}
+.live-pulse {
+  width: 6px; height: 6px; background: var(--neon-pink); border-radius: 50%;
+  animation: pulse 1s infinite;
+}
+.dash-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
+}
+.dash-stat {
+  background: rgba(155,93,229,0.08);
+  border: 1px solid rgba(155,93,229,0.2);
+  border-radius: 8px;
+  padding: 0.6rem;
+  text-align: center;
+}
+.dash-stat-val { font-family: var(--font-display); font-size: 0.9rem; color: var(--neon-cyan); font-weight: 700; }
+.dash-stat-lab { font-size: 0.55rem; color: var(--text-secondary); letter-spacing: 1px; margin-top: 0.2rem; font-family: var(--font-accent); }
+.hero-glow-1 {
+  position: absolute; width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(0,212,255,0.15), transparent);
+  border-radius: 50%; top: -50px; right: -50px; pointer-events: none;
+}
+.hero-glow-2 {
+  position: absolute; width: 150px; height: 150px;
+  background: radial-gradient(circle, rgba(155,93,229,0.15), transparent);
+  border-radius: 50%; bottom: -30px; left: -30px; pointer-events: none;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeInRight { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+
+/* SECTION LAYOUTS */
+.section-inner { max-width: 1400px; margin: 0 auto; padding: 100px 5%; }
+.section-label {
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  margin-bottom: 1rem;
+  display: block;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.section-title span {
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.section-sub {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 3rem;
+}
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: all 0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+
+/* DIVIDER */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-purple), transparent);
+  margin: 0 5%;
+  opacity: 0.4;
+}
+
+/* TRUST SECTION */
+.trust { background: var(--bg-secondary); }
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.trust-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  backdrop-filter: blur(20px);
+  transition: all 0.4s;
+  position: relative; overflow: hidden;
+}
+.trust-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+  opacity: 0; transition: opacity 0.4s;
+}
+.trust-card:hover { transform: translateY(-8px); border-color: rgba(0,212,255,0.5); box-shadow: 0 20px 50px rgba(0,212,255,0.1); }
+.trust-card:hover::before { opacity: 1; }
+.trust-icon {
+  font-size: 2.5rem; margin-bottom: 1rem;
+  filter: drop-shadow(0 0 10px var(--neon-cyan));
+}
+.trust-count {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.trust-label {
+  font-family: var(--font-accent);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* SPORTSBOOK */
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.sports-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0,212,255,0.15);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  position: relative; overflow: hidden;
+  cursor: pointer;
+  backdrop-filter: blur(20px);
+}
+.sports-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(155,93,229,0.05));
+  opacity: 0; transition: opacity 0.4s;
+}
+.sports-card:hover { transform: translateY(-10px) scale(1.02); border-color: var(--neon-blue); box-shadow: 0 0 40px rgba(0,212,255,0.2), 0 30px 60px rgba(0,0,0,0.3); }
+.sports-card:hover::after { opacity: 1; }
+.sports-card-icon {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(155,93,229,0.15));
+  border: 1px solid rgba(0,212,255,0.3);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; margin-bottom: 1.2rem;
+  transition: all 0.4s;
+}
+.sports-card:hover .sports-card-icon {
+  background: linear-gradient(135deg, rgba(0,212,255,0.25), rgba(155,93,229,0.25));
+  box-shadow: 0 0 20px rgba(0,212,255,0.3);
+  transform: rotate(5deg) scale(1.1);
+}
+.sports-card-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--neon-cyan);
+  margin-bottom: 0.6rem;
+}
+.sports-card-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.sports-card-tag {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(0,212,255,0.1);
+  border: 1px solid rgba(0,212,255,0.25);
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-family: var(--font-accent);
+  font-weight: 600;
+  color: var(--neon-blue);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* CASINO SECTION */
+.casino { background: var(--bg-secondary); }
+.casino-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.casino-card {
+  border-radius: 20px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  border: 1px solid transparent;
+}
+.casino-card.c1 { background: linear-gradient(145deg, rgba(0,212,255,0.08), rgba(8,20,45,0.95)); border-color: rgba(0,212,255,0.2); }
+.casino-card.c2 { background: linear-gradient(145deg, rgba(155,93,229,0.08), rgba(8,20,45,0.95)); border-color: rgba(155,93,229,0.2); }
+.casino-card.c3 { background: linear-gradient(145deg, rgba(247,37,133,0.08), rgba(8,20,45,0.95)); border-color: rgba(247,37,133,0.2); }
+.casino-card.c4 { background: linear-gradient(145deg, rgba(255,214,10,0.08), rgba(8,20,45,0.95)); border-color: rgba(255,214,10,0.2); }
+.casino-card:hover { transform: translateY(-12px); }
+.casino-card.c1:hover { box-shadow: 0 20px 60px rgba(0,212,255,0.2); border-color: rgba(0,212,255,0.5); }
+.casino-card.c2:hover { box-shadow: 0 20px 60px rgba(155,93,229,0.2); border-color: rgba(155,93,229,0.5); }
+.casino-card.c3:hover { box-shadow: 0 20px 60px rgba(247,37,133,0.2); border-color: rgba(247,37,133,0.5); }
+.casino-card.c4:hover { box-shadow: 0 20px 60px rgba(255,214,10,0.2); border-color: rgba(255,214,10,0.5); }
+.casino-card-icon { font-size: 3.5rem; margin-bottom: 1rem; display: block; }
+.casino-card-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem; font-weight: 700; letter-spacing: 2px;
+  margin-bottom: 0.8rem;
+}
+.c1 .casino-card-name { color: var(--neon-blue); }
+.c2 .casino-card-name { color: var(--neon-purple); }
+.c3 .casino-card-name { color: var(--neon-pink); }
+.c4 .casino-card-name { color: var(--gold); }
+.casino-card-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.7; }
+.casino-card-glow {
+  position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
+  width: 60%; height: 40px;
+  border-radius: 50%;
+  opacity: 0; transition: opacity 0.4s;
+}
+.c1 .casino-card-glow { background: radial-gradient(ellipse, rgba(0,212,255,0.3), transparent); }
+.c2 .casino-card-glow { background: radial-gradient(ellipse, rgba(155,93,229,0.3), transparent); }
+.c3 .casino-card-glow { background: radial-gradient(ellipse, rgba(247,37,133,0.3), transparent); }
+.c4 .casino-card-glow { background: radial-gradient(ellipse, rgba(255,214,10,0.3), transparent); }
+.casino-card:hover .casino-card-glow { opacity: 1; }
+
+/* SECURITY */
+.security-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.sec-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0,255,204,0.15);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  backdrop-filter: blur(20px);
+  transition: all 0.4s;
+  position: relative;
+}
+.sec-card:hover { border-color: var(--neon-cyan); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,255,204,0.08); }
+.sec-num {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  color: rgba(0,255,204,0.4);
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+.sec-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+.sec-title {
+  font-family: var(--font-accent);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+  letter-spacing: 1px;
+}
+.sec-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.7; }
+.sec-bar {
+  margin-top: 1rem; height: 2px;
+  background: rgba(0,255,204,0.1);
+  border-radius: 1px; overflow: hidden;
+}
+.sec-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+  border-radius: 1px;
+  transition: width 1.5s ease;
+}
+
+/* PARTNERS */
+.partners { background: var(--bg-secondary); }
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.partner-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  backdrop-filter: blur(20px);
+  transition: all 0.4s;
+  position: relative; overflow: hidden;
+}
+.partner-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0,212,255,0.04), transparent);
+  opacity: 0; transition: opacity 0.4s;
+}
+.partner-card:hover { transform: translateY(-8px); border-color: rgba(0,212,255,0.5); box-shadow: 0 20px 40px rgba(0,212,255,0.1); }
+.partner-card:hover::before { opacity: 1; }
+.partner-logo {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+.partner-name {
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.partner-card:nth-child(1) .partner-logo { background: linear-gradient(135deg, #FFD700, #FFA500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.partner-card:nth-child(2) .partner-logo { background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.partner-card:nth-child(3) .partner-logo { background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.partner-card:nth-child(4) .partner-logo { background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* PROMO */
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.promo-card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  border: 1px solid transparent;
+}
+.promo-card:hover { transform: translateY(-10px); }
+.promo-top {
+  height: 120px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem;
+  position: relative;
+}
+.promo-card:nth-child(1) .promo-top { background: linear-gradient(135deg, #0a1628, #0d2040); border-bottom: 1px solid rgba(255,214,10,0.2); }
+.promo-card:nth-child(2) .promo-top { background: linear-gradient(135deg, #0a1628, #160d30); border-bottom: 1px solid rgba(0,212,255,0.2); }
+.promo-card:nth-child(3) .promo-top { background: linear-gradient(135deg, #0a1628, #20100a); border-bottom: 1px solid rgba(247,37,133,0.2); }
+.promo-card:nth-child(4) .promo-top { background: linear-gradient(135deg, #0a1628, #0a2010); border-bottom: 1px solid rgba(0,255,204,0.2); }
+.promo-card:nth-child(1) { border-color: rgba(255,214,10,0.2); }
+.promo-card:nth-child(2) { border-color: rgba(0,212,255,0.2); }
+.promo-card:nth-child(3) { border-color: rgba(247,37,133,0.2); }
+.promo-card:nth-child(4) { border-color: rgba(0,255,204,0.2); }
+.promo-card:nth-child(1):hover { box-shadow: 0 20px 50px rgba(255,214,10,0.15); border-color: rgba(255,214,10,0.5); }
+.promo-card:nth-child(2):hover { box-shadow: 0 20px 50px rgba(0,212,255,0.15); border-color: rgba(0,212,255,0.5); }
+.promo-card:nth-child(3):hover { box-shadow: 0 20px 50px rgba(247,37,133,0.15); border-color: rgba(247,37,133,0.5); }
+.promo-card:nth-child(4):hover { box-shadow: 0 20px 50px rgba(0,255,204,0.15); border-color: rgba(0,255,204,0.5); }
+.promo-body { padding: 1.2rem 1.5rem 1.5rem; }
+.promo-tag {
+  font-size: 0.65rem; font-family: var(--font-accent); font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 0.2rem 0.6rem; border-radius: 50px;
+  display: inline-block; margin-bottom: 0.6rem;
+}
+.promo-card:nth-child(1) .promo-tag { background: rgba(255,214,10,0.15); color: var(--gold); }
+.promo-card:nth-child(2) .promo-tag { background: rgba(0,212,255,0.15); color: var(--neon-blue); }
+.promo-card:nth-child(3) .promo-tag { background: rgba(247,37,133,0.15); color: var(--neon-pink); }
+.promo-card:nth-child(4) .promo-tag { background: rgba(0,255,204,0.15); color: var(--neon-cyan); }
+.promo-title {
+  font-family: var(--font-accent);
+  font-size: 1rem; font-weight: 700; letter-spacing: 1px;
+  color: var(--text-primary); margin-bottom: 0.4rem;
+}
+.promo-desc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
+
+/* WHY BSPORT */
+.why { background: var(--bg-secondary); }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.why-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0,212,255,0.12);
+  border-radius: 14px;
+  padding: 1.8rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+  backdrop-filter: blur(20px);
+  transition: all 0.4s;
+}
+.why-card:hover { border-color: rgba(0,212,255,0.4); transform: translateX(6px); box-shadow: -4px 0 20px rgba(0,212,255,0.1); }
+.why-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(155,93,229,0.15));
+  border: 1px solid rgba(0,212,255,0.3);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  transition: all 0.4s;
+}
+.why-card:hover .why-icon { box-shadow: 0 0 20px rgba(0,212,255,0.3); transform: rotate(-5deg); }
+.why-content h4 {
+  font-family: var(--font-accent);
+  font-size: 0.95rem; font-weight: 700; letter-spacing: 1px;
+  color: var(--text-primary); margin-bottom: 0.4rem;
+}
+.why-content p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.7; }
+
+/* SOCIAL */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.social-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 1.2rem 1rem;
+  display: flex; align-items: center; gap: 0.8rem;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  backdrop-filter: blur(20px);
+  position: relative; overflow: hidden;
+}
+.social-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity 0.4s;
+}
+.social-card:hover { transform: translateY(-5px); }
+.social-icon {
+  width: 38px; height: 38px; flex-shrink: 0;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  transition: all 0.3s;
+}
+.social-card:hover .social-icon { transform: scale(1.1) rotate(5deg); }
+.social-info { flex: 1; min-width: 0; }
+.social-name {
+  font-family: var(--font-accent);
+  font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.social-handle { font-size: 0.65rem; color: var(--text-secondary); }
+.social-arrow { font-size: 0.8rem; opacity: 0; transition: all 0.3s; }
+.social-card:hover .social-arrow { opacity: 1; transform: translateX(3px); }
+
+/* Instagram */
+.s-ig { border-color: rgba(225,48,108,0.2); }
+.s-ig:hover { border-color: rgba(225,48,108,0.6); box-shadow: 0 10px 30px rgba(225,48,108,0.15); }
+.s-ig .social-icon { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; }
+.s-ig .social-name { color: #e1306c; }
+/* YouTube */
+.s-yt { border-color: rgba(255,0,0,0.2); }
+.s-yt:hover { border-color: rgba(255,0,0,0.6); box-shadow: 0 10px 30px rgba(255,0,0,0.12); }
+.s-yt .social-icon { background: rgba(255,0,0,0.15); color: #ff0000; }
+.s-yt .social-name { color: #ff4444; }
+/* Pinterest */
+.s-pt { border-color: rgba(230,0,35,0.2); }
+.s-pt:hover { border-color: rgba(230,0,35,0.6); box-shadow: 0 10px 30px rgba(230,0,35,0.12); }
+.s-pt .social-icon { background: rgba(230,0,35,0.15); color: #e60023; }
+.s-pt .social-name { color: #e60023; }
+/* Twitch */
+.s-tw { border-color: rgba(100,65,164,0.3); }
+.s-tw:hover { border-color: rgba(100,65,164,0.7); box-shadow: 0 10px 30px rgba(100,65,164,0.2); }
+.s-tw .social-icon { background: rgba(100,65,164,0.2); color: #9146ff; }
+.s-tw .social-name { color: #9146ff; }
+/* Twitter/X */
+.s-tx { border-color: rgba(29,161,242,0.2); }
+.s-tx:hover { border-color: rgba(29,161,242,0.6); box-shadow: 0 10px 30px rgba(29,161,242,0.12); }
+.s-tx .social-icon { background: rgba(0,0,0,0.3); color: white; }
+.s-tx .social-name { color: #e8e8e8; }
+/* 500px */
+.s-px { border-color: rgba(0,150,250,0.2); }
+.s-px:hover { border-color: rgba(0,150,250,0.6); box-shadow: 0 10px 30px rgba(0,150,250,0.12); }
+.s-px .social-icon { background: rgba(0,150,250,0.15); color: #0096fa; }
+.s-px .social-name { color: #0096fa; }
+/* Diigo */
+.s-di { border-color: rgba(0,212,255,0.2); }
+.s-di:hover { border-color: var(--neon-cyan); box-shadow: 0 10px 30px rgba(0,212,255,0.12); }
+.s-di .social-icon { background: rgba(0,212,255,0.15); color: var(--neon-cyan); }
+.s-di .social-name { color: var(--neon-cyan); }
+/* Google Sites */
+.s-gs { border-color: rgba(66,133,244,0.2); }
+.s-gs:hover { border-color: rgba(66,133,244,0.6); box-shadow: 0 10px 30px rgba(66,133,244,0.12); }
+.s-gs .social-icon { background: rgba(66,133,244,0.15); color: #4285f4; }
+.s-gs .social-name { color: #4285f4; }
+/* Medium */
+.s-md { border-color: rgba(255,255,255,0.1); }
+.s-md:hover { border-color: rgba(255,255,255,0.3); box-shadow: 0 10px 30px rgba(255,255,255,0.06); }
+.s-md .social-icon { background: rgba(255,255,255,0.08); color: white; }
+.s-md .social-name { color: var(--text-primary); }
+/* Hashnode */
+.s-hn { border-color: rgba(46,103,255,0.2); }
+.s-hn:hover { border-color: rgba(46,103,255,0.6); box-shadow: 0 10px 30px rgba(46,103,255,0.12); }
+.s-hn .social-icon { background: rgba(46,103,255,0.15); color: #2e67ff; }
+.s-hn .social-name { color: #2e67ff; }
+/* About.me */
+.s-am { border-color: rgba(0,255,204,0.2); }
+.s-am:hover { border-color: var(--neon-cyan); box-shadow: 0 10px 30px rgba(0,255,204,0.12); }
+.s-am .social-icon { background: rgba(0,255,204,0.1); color: var(--neon-cyan); }
+.s-am .social-name { color: var(--neon-cyan); }
+/* Tumblr */
+.s-tb { border-color: rgba(53,99,152,0.2); }
+.s-tb:hover { border-color: rgba(53,99,152,0.6); box-shadow: 0 10px 30px rgba(53,99,152,0.12); }
+.s-tb .social-icon { background: rgba(53,99,152,0.15); color: #35639a; }
+.s-tb .social-name { color: #35639a; }
+/* Bandcamp */
+.s-bc { border-color: rgba(29,177,28,0.2); }
+.s-bc:hover { border-color: rgba(29,177,28,0.6); box-shadow: 0 10px 30px rgba(29,177,28,0.12); }
+.s-bc .social-icon { background: rgba(29,177,28,0.15); color: #1db91c; }
+.s-bc .social-name { color: #1db91c; }
+/* Blogspot */
+.s-bl { border-color: rgba(255,165,0,0.2); }
+.s-bl:hover { border-color: rgba(255,165,0,0.6); box-shadow: 0 10px 30px rgba(255,165,0,0.12); }
+.s-bl .social-icon { background: rgba(255,165,0,0.15); color: orange; }
+.s-bl .social-name { color: orange; }
+/* GTA5 */
+.s-gta { border-color: rgba(247,37,133,0.2); }
+.s-gta:hover { border-color: rgba(247,37,133,0.6); box-shadow: 0 10px 30px rgba(247,37,133,0.12); }
+.s-gta .social-icon { background: rgba(247,37,133,0.15); color: var(--neon-pink); }
+.s-gta .social-name { color: var(--neon-pink); }
+/* MySpace */
+.s-ms { border-color: rgba(51,102,153,0.2); }
+.s-ms:hover { border-color: rgba(51,102,153,0.6); box-shadow: 0 10px 30px rgba(51,102,153,0.12); }
+.s-ms .social-icon { background: rgba(51,102,153,0.15); color: #336699; }
+.s-ms .social-name { color: #336699; }
+
+/* FOOTER */
+footer {
+  background: #010610;
+  border-top: 1px solid rgba(0,212,255,0.15);
+  padding: 4rem 5% 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 3rem;
+  max-width: 1400px; margin: 0 auto;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.footer-brand-logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+.footer-brand p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.8; max-width: 300px; margin-bottom: 1.5rem; }
+.footer-social-icons { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.footer-si {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; text-decoration: none; color: var(--text-secondary);
+  transition: all 0.3s;
+}
+.footer-si:hover { background: rgba(0,212,255,0.1); border-color: var(--neon-cyan); color: var(--neon-cyan); transform: translateY(-3px); }
+.footer-col h4 {
+  font-family: var(--font-accent);
+  font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--neon-cyan); margin-bottom: 1.2rem;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+.footer-links a:hover { color: var(--neon-cyan); }
+.footer-contact-item { display: flex; align-items: flex-start; gap: 0.7rem; margin-bottom: 1rem; }
+.contact-icon { font-size: 1rem; margin-top: 0.1rem; flex-shrink: 0; color: var(--neon-cyan); }
+.contact-text { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+.contact-text a { color: var(--neon-cyan); text-decoration: none; }
+.footer-bottom {
+  max-width: 1400px; margin: 0 auto;
+  padding-top: 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy { font-size: 0.8rem; color: rgba(139,163,199,0.5); }
+.footer-legal { display: flex; gap: 1.5rem; }
+.footer-legal a { font-size: 0.8rem; color: rgba(139,163,199,0.5); text-decoration: none; transition: color 0.3s; }
+.footer-legal a:hover { color: var(--neon-cyan); }
+
+/* MOBILE */
+@media (max-width: 1100px) {
+  .trust-grid, .sports-grid, .casino-grid, .security-grid, .partners-grid, .promo-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .social-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .trust-grid, .sports-grid, .casino-grid, .security-grid, .partners-grid, .promo-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .social-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(2,8,23,0.98); padding: 1.5rem 2rem; border-bottom: 1px solid var(--border-glow); }
+}
+@media (max-width: 480px) {
+  .trust-grid { grid-template-columns: 1fr; }
+  .social-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
 <body>
-    <main>
-      <section>
-        <a href="https://deno.com/deploy">
-        </a>
+
+<canvas id="particles-canvas"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="https://bsport.vin/" class="nav-logo">BSPORT</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#sportsbook">Thể Thao</a></li>
+    <li><a href="#casino">Casino</a></li>
+    <li><a href="#promo">Khuyến Mãi</a></li>
+    <li><a href="#social">Mạng Xã Hội</a></li>
+    <li><a href="https://bsport.vin/" class="nav-cta">Link Vào Bsport</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span>NỀN TẢNG SỐ 1 VIỆT NAM</div>
       <h1>
-        <p>
-          Hello, Deno!
-        </p>
+        <span class="line1">TRẢI NGHIỆM CÁ CƯỢC</span>
+        <span class="line2">ĐẲNG CẤP BSPORT</span>
       </h1>
-      <p>
-        This little example is being served by <a href="https://deno.com/">Deno</a>.
-        You can run it locally or in porduction on <a href="https://deno.com/deploy">Deno Deploy</a> or other hosting platforms.
-      </p>
-      <ul>
-        <li>Run it locally with<code>deno task dev</code></li>
-        <li>Deploy it to <a href="https://deno.com/deploy">Deno Deploy</a> via the CLI by running<code>deno deploy</code></li>
-        <li>Run it locally and share it publically by running <code>deno deploy --connected</code></li>
+      <p>Nhà cái bsport mang đến hệ sinh thái giải trí thể thao trực tuyến toàn diện — từ cá cược thể thao trực tiếp, casino cao cấp, đến trò chơi số và nền tảng giải trí kỹ thuật số hàng đầu châu Á.</p>
+      <div class="hero-buttons">
+        <a href="https://bsport.vin/" class="btn-primary"><span>⚡ Khám Phá Ngay</span></a>
+        <a href="https://bsport.vin/" class="btn-secondary">🎯 Đăng Ký Ngay</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+      <div class="dashboard-wrap">
+        <div class="dash-header">
+          <div class="dash-dot r"></div>
+          <div class="dash-dot y"></div>
+          <div class="dash-dot g"></div>
+          <span class="dash-title">BSPORT LIVE PLATFORM</span>
+          <span class="dash-live-badge" style="margin-left:auto"><span class="live-pulse"></span>TRỰC TIẾP</span>
+        </div>
+        <div class="dash-matches">
+          <div class="match-row">
+            <span class="match-teams">🇩🇪 Bayern <span class="match-vs">VS</span> 🇪🇸 Real</span>
+            <div class="match-odds">
+              <span class="odd-btn blue">1.85</span>
+              <span class="odd-btn purple">3.50</span>
+              <span class="odd-btn green">4.20</span>
+            </div>
+          </div>
+          <div class="match-row">
+            <span class="match-teams">🇬🇧 Arsenal <span class="match-vs">VS</span> 🇫🇷 PSG</span>
+            <div class="match-odds">
+              <span class="odd-btn green">2.10</span>
+              <span class="odd-btn purple">3.25</span>
+              <span class="odd-btn blue">2.90</span>
+            </div>
+          </div>
+          <div class="match-row">
+            <span class="match-teams">🇵🇹 Benfica <span class="match-vs">VS</span> 🇮🇹 Juventus</span>
+            <div class="match-odds">
+              <span class="odd-btn blue">3.40</span>
+              <span class="odd-btn green">2.55</span>
+              <span class="odd-btn purple">1.95</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat"><div class="dash-stat-val">3.2K</div><div class="dash-stat-lab">Trận Hôm Nay</div></div>
+          <div class="dash-stat"><div class="dash-stat-val">98.7%</div><div class="dash-stat-lab">Uptime</div></div>
+          <div class="dash-stat"><div class="dash-stat-val">2.4M+</div><div class="dash-stat-lab">Thành Viên</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:3rem" class="reveal">
+      <span class="section-label">Nền Tảng Tin Cậy</span>
+      <h2 class="section-title">Vì Sao <span>Hàng Triệu</span> Người Chọn Bsport</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card reveal delay-1">
+        <div class="trust-icon">👥</div>
+        <div class="trust-count" data-target="2400000" data-suffix="+">0</div>
+        <div class="trust-label">Thành Viên Đăng Ký</div>
+      </div>
+      <div class="trust-card reveal delay-2">
+        <div class="trust-icon">🏆</div>
+        <div class="trust-count" data-target="3200" data-suffix="+">0</div>
+        <div class="trust-label">Trận Đấu Mỗi Ngày</div>
+      </div>
+      <div class="trust-card reveal delay-3">
+        <div class="trust-icon">🎧</div>
+        <div class="trust-count" data-target="24" data-suffix="/7">0</div>
+        <div class="trust-label">Hỗ Trợ Khách Hàng</div>
+      </div>
+      <div class="trust-card reveal delay-4">
+        <div class="trust-icon">🔐</div>
+        <div class="trust-count" data-target="256" data-suffix="-bit">0</div>
+        <div class="trust-label">Mã Hóa Bảo Mật SSL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SPORTSBOOK -->
+<section id="sportsbook">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Cá Cược Thể Thao</span>
+      <h2 class="section-title">Sảnh Thể Thao <span>Đẳng Cấp</span> Quốc Tế</h2>
+      <p class="section-sub">Khám phá các sảnh thể thao hàng đầu thế giới được tích hợp trực tiếp tại nhà cái bsport, với tỷ lệ cược cạnh tranh và giao diện hiện đại.</p>
+    </div>
+    <div class="sports-grid">
+      <div class="sports-card reveal delay-1">
+        <div class="sports-card-icon">⚡</div>
+        <div class="sports-card-name">B-SPORTS</div>
+        <div class="sports-card-desc">Sảnh thể thao độc quyền của Bsport với hàng nghìn thị trường cá cược, tỷ lệ odds cao nhất và giao diện siêu tốc tối ưu.</div>
+        <span class="sports-card-tag">Độc Quyền</span>
+      </div>
+      <div class="sports-card reveal delay-2">
+        <div class="sports-card-icon">🌍</div>
+        <div class="sports-card-name">SBO SPORTS</div>
+        <div class="sports-card-desc">Nhà cung cấp thể thao uy tín hàng đầu châu Á với hơn 500 sự kiện mỗi ngày, bao gồm bóng đá, tennis, bóng rổ và esports.</div>
+        <span class="sports-card-tag">Hàng Đầu Á Châu</span>
+      </div>
+      <div class="sports-card reveal delay-3">
+        <div class="sports-card-icon">🎯</div>
+        <div class="sports-card-name">SABA SPORTS</div>
+        <div class="sports-card-desc">Nền tảng thể thao toàn cầu với công nghệ streaming trực tiếp, cá cược trong trận và hệ thống phân tích tỷ lệ thông minh.</div>
+        <span class="sports-card-tag">Trực Tiếp 24/7</span>
+      </div>
+      <div class="sports-card reveal delay-4">
+        <div class="sports-card-icon">🔥</div>
+        <div class="sports-card-name">FB SPORTS</div>
+        <div class="sports-card-desc">Sảnh thể thao hiện đại với thiết kế UX tiên tiến, hỗ trợ đặt cược nhanh và danh mục môn thể thao phong phú từ khắp thế giới.</div>
+        <span class="sports-card-tag">Tốc Độ Cao</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CASINO -->
+<section class="casino" id="casino">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:3rem" class="reveal">
+      <span class="section-label">Kho Giải Trí Đỉnh Cao</span>
+      <h2 class="section-title">Casino & <span>Trò Chơi</span> Số</h2>
+      <p class="section-sub" style="margin:0 auto 3rem">Hệ sinh thái trò chơi toàn diện được vận hành bởi công nghệ RNG được kiểm duyệt quốc tế.</p>
+    </div>
+    <div class="casino-grid">
+      <div class="casino-card c1 reveal delay-1">
+        <span class="casino-card-icon">🎲</span>
+        <div class="casino-card-name">LIVE CASINO</div>
+        <div class="casino-card-desc">Trải nghiệm casino đỉnh cao với dealer người thật phát sóng trực tiếp HD, bao gồm Baccarat, Roulette, Blackjack và Sicbo.</div>
+        <div class="casino-card-glow"></div>
+      </div>
+      <div class="casino-card c2 reveal delay-2">
+        <span class="casino-card-icon">🎰</span>
+        <div class="casino-card-name">SLOT GAMES</div>
+        <div class="casino-card-desc">Hàng nghìn máy đánh bạc điện tử với đồ họa 3D siêu đẹp, tỷ lệ thưởng RTP cao và jackpot khổng lồ hàng ngày.</div>
+        <div class="casino-card-glow"></div>
+      </div>
+      <div class="casino-card c3 reveal delay-3">
+        <span class="casino-card-icon">🃏</span>
+        <div class="casino-card-name">CARD GAMES</div>
+        <div class="casino-card-desc">Bộ sưu tập trò chơi bài phong phú từ Poker Texas Hold'em, Tứ Sắc đến các biến thể độc đáo chỉ có tại Bsport.</div>
+        <div class="casino-card-glow"></div>
+      </div>
+      <div class="casino-card c4 reveal delay-4">
+        <span class="casino-card-icon">🕹️</span>
+        <div class="casino-card-name">MINI GAMES</div>
+        <div class="casino-card-desc">Kho mini game đa dạng với kết quả tức thì, dễ chơi dễ thắng — phù hợp cho mọi lứa tuổi và cấp độ người chơi.</div>
+        <div class="casino-card-glow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECURITY -->
+<section>
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">An Toàn & Bảo Mật</span>
+      <h2 class="section-title">Hệ Thống Bảo Vệ <span>Cấp Quân Sự</span></h2>
+      <p class="section-sub">Bsport đầu tư mạnh vào cơ sở hạ tầng bảo mật để đảm bảo mọi giao dịch và dữ liệu người dùng được bảo vệ tuyệt đối.</p>
+    </div>
+    <div class="security-grid">
+      <div class="sec-card reveal delay-1">
+        <div class="sec-num">01 / ENCRYPT</div>
+        <div class="sec-icon">🔒</div>
+        <div class="sec-title">Mã Hóa SSL 256-bit</div>
+        <div class="sec-desc">Toàn bộ dữ liệu truyền tải được mã hóa theo chuẩn SSL 256-bit — tiêu chuẩn bảo mật cao nhất hiện nay.</div>
+        <div class="sec-bar"><div class="sec-bar-fill" style="width:0%" data-width="98%"></div></div>
+      </div>
+      <div class="sec-card reveal delay-2">
+        <div class="sec-num">02 / PAYMENT</div>
+        <div class="sec-icon">💸</div>
+        <div class="sec-title">Rút Tiền Nhanh Chóng</div>
+        <div class="sec-desc">Xử lý rút tiền trong vòng 5 phút với nhiều phương thức ngân hàng nội địa phổ biến tại Việt Nam.</div>
+        <div class="sec-bar"><div class="sec-bar-fill" style="width:0%" data-width="95%"></div></div>
+      </div>
+      <div class="sec-card reveal delay-3">
+        <div class="sec-num">03 / PLATFORM</div>
+        <div class="sec-icon">🖥️</div>
+        <div class="sec-title">Nền Tảng Ổn Định</div>
+        <div class="sec-desc">Hạ tầng máy chủ phân tán đa quốc gia đảm bảo uptime 99.9% — không bao giờ gián đoạn dù lưu lượng cao.</div>
+        <div class="sec-bar"><div class="sec-bar-fill" style="width:0%" data-width="99%"></div></div>
+      </div>
+      <div class="sec-card reveal delay-4">
+        <div class="sec-num">04 / MOBILE</div>
+        <div class="sec-icon">📱</div>
+        <div class="sec-title">Tối Ưu Di Động</div>
+        <div class="sec-desc">Ứng dụng và web di động được thiết kế tối ưu trải nghiệm trên mọi thiết bị từ iOS, Android đến tablet.</div>
+        <div class="sec-bar"><div class="sec-bar-fill" style="width:0%" data-width="100%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PARTNERS -->
+<section class="partners">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:3rem" class="reveal">
+      <span class="section-label">Đối Tác Cung Cấp</span>
+      <h2 class="section-title">Hợp Tác Với <span>Thương Hiệu</span> Toàn Cầu</h2>
+    </div>
+    <div class="partners-grid">
+      <div class="partner-card reveal delay-1">
+        <span class="partner-logo">AG</span>
+        <div class="partner-name">Asia Gaming — Casino Trực Tiếp Châu Á</div>
+      </div>
+      <div class="partner-card reveal delay-2">
+        <span class="partner-logo">BBIN</span>
+        <div class="partner-name">BB Interactive — Nền Tảng Game Đa Dạng</div>
+      </div>
+      <div class="partner-card reveal delay-3">
+        <span class="partner-logo">CQ9</span>
+        <div class="partner-name">CQ9 Gaming — Slot Game Đỉnh Cao</div>
+      </div>
+      <div class="partner-card reveal delay-4">
+        <span class="partner-logo">SABA</span>
+        <div class="partner-name">SABA Sports — Thể Thao Quốc Tế</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROMO -->
+<section id="promo">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Ưu Đãi & Phần Thưởng</span>
+      <h2 class="section-title">Khuyến Mãi Bsport <span>Hấp Dẫn</span></h2>
+      <p class="section-sub">Hàng loạt khuyến mãi bsport độc quyền dành cho thành viên mới và cũ — phần thưởng hào phóng không nơi nào sánh bằng.</p>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-card reveal delay-1">
+        <div class="promo-top">🎁</div>
+        <div class="promo-body">
+          <span class="promo-tag">Thành Viên Mới</span>
+          <div class="promo-title">Thưởng Chào Mừng</div>
+          <div class="promo-desc">Nhận ngay ưu đãi chào mừng lên đến 150% cho lần nạp tiền đầu tiên khi đăng ký tài khoản bsport.</div>
+        </div>
+      </div>
+      <div class="promo-card reveal delay-2">
+        <div class="promo-top">💰</div>
+        <div class="promo-body">
+          <span class="promo-tag">Hàng Tuần</span>
+          <div class="promo-title">Hoàn Trả Cashback</div>
+          <div class="promo-desc">Hoàn tiền thua cược lên đến 1.5% mỗi tuần — không giới hạn số tiền hoàn trả tối đa.</div>
+        </div>
+      </div>
+      <div class="promo-card reveal delay-3">
+        <div class="promo-top">👑</div>
+        <div class="promo-body">
+          <span class="promo-tag">VIP Exclusive</span>
+          <div class="promo-title">Đặc Quyền VIP</div>
+          <div class="promo-desc">Thành viên VIP tận hưởng quà tặng sinh nhật, cashback cao hơn, rút tiền ưu tiên và chăm sóc cá nhân 24/7.</div>
+        </div>
+      </div>
+      <div class="promo-card reveal delay-4">
+        <div class="promo-top">🎉</div>
+        <div class="promo-body">
+          <span class="promo-tag">Hàng Ngày</span>
+          <div class="promo-title">Sự Kiện Đặc Biệt</div>
+          <div class="promo-desc">Tham gia các giải đấu và sự kiện hàng ngày với phần thưởng tiền mặt và quà tặng giá trị cao.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY -->
+<section class="why">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:3rem" class="reveal">
+      <span class="section-label">Lợi Thế Cạnh Tranh</span>
+      <h2 class="section-title">Tại Sao Chọn <span>Bsport</span>?</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal delay-1">
+        <div class="why-icon">⚡</div>
+        <div class="why-content">
+          <h4>TỐC ĐỘ VƯỢT TRỘI</h4>
+          <p>Nền tảng được tối ưu hóa để tải trang dưới 2 giây trên mọi kết nối mạng, đảm bảo trải nghiệm không bị gián đoạn.</p>
+        </div>
+      </div>
+      <div class="why-card reveal delay-2">
+        <div class="why-icon">📊</div>
+        <div class="why-content">
+          <h4>TỶ LỆ ODDS CAO</h4>
+          <p>Hệ thống cập nhật tỷ lệ cược real-time với margin thấp nhất thị trường, tối đa hóa lợi nhuận cho người chơi.</p>
+        </div>
+      </div>
+      <div class="why-card reveal delay-3">
+        <div class="why-icon">🔴</div>
+        <div class="why-content">
+          <h4>CÁ CƯỢC TRỰC TIẾP</h4>
+          <p>Đặt cược trong khi trận đấu đang diễn ra với hàng trăm thị trường live betting cập nhật từng giây.</p>
+        </div>
+      </div>
+      <div class="why-card reveal delay-4">
+        <div class="why-icon">🛡️</div>
+        <div class="why-content">
+          <h4>BẢO MẬT TUYỆT ĐỐI</h4>
+          <p>Thông tin cá nhân và tài chính được bảo vệ bằng hệ thống mã hóa đa lớp theo chuẩn quốc tế nghiêm ngặt.</p>
+        </div>
+      </div>
+      <div class="why-card reveal delay-5">
+        <div class="why-icon">🎧</div>
+        <div class="why-content">
+          <h4>HỖ TRỢ 24/7</h4>
+          <p>Đội ngũ chuyên gia hỗ trợ nhiều ngôn ngữ, sẵn sàng giải đáp mọi thắc mắc qua Live Chat, Telegram và Zalo.</p>
+        </div>
+      </div>
+      <div class="why-card reveal delay-1">
+        <div class="why-icon">💎</div>
+        <div class="why-content">
+          <h4>GIAO DIỆN CAO CẤP</h4>
+          <p>Thiết kế UI/UX sang trọng, hiện đại lấy cảm hứng từ các thương hiệu công nghệ quốc tế hàng đầu thế giới.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SOCIAL -->
+<section id="social">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:3rem" class="reveal">
+      <span class="section-label">Cộng Đồng Bsport</span>
+      <h2 class="section-title">Kết Nối Với <span>Bsport</span></h2>
+      <p class="section-sub" style="margin:0 auto 3rem">Theo dõi bsport trên các nền tảng mạng xã hội để không bỏ lỡ khuyến mãi và tin tức mới nhất.</p>
+    </div>
+    <div class="social-grid">
+      <a href="https://www.instagram.com/bsportvin1" target="_blank" rel="noopener" class="social-card s-ig reveal delay-1">
+        <div class="social-icon">📸</div>
+        <div class="social-info"><div class="social-name">Instagram</div><div class="social-handle">@bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://www.youtube.com/@bsportvin1" target="_blank" rel="noopener" class="social-card s-yt reveal delay-2">
+        <div class="social-icon">▶️</div>
+        <div class="social-info"><div class="social-name">YouTube</div><div class="social-handle">@bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://www.pinterest.com/bsportvin1" target="_blank" rel="noopener" class="social-card s-pt reveal delay-3">
+        <div class="social-icon">📌</div>
+        <div class="social-info"><div class="social-name">Pinterest</div><div class="social-handle">bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://www.twitch.tv/bsportvin1" target="_blank" rel="noopener" class="social-card s-tw reveal delay-4">
+        <div class="social-icon">🎮</div>
+        <div class="social-info"><div class="social-name">Twitch</div><div class="social-handle">bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://twitter.com/bsportvin1" target="_blank" rel="noopener" class="social-card s-tx reveal delay-1">
+        <div class="social-icon">𝕏</div>
+        <div class="social-info"><div class="social-name">Twitter / X</div><div class="social-handle">@bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://500px.com/p/bsportvin1" target="_blank" rel="noopener" class="social-card s-px reveal delay-2">
+        <div class="social-icon">🖼️</div>
+        <div class="social-info"><div class="social-name">500px</div><div class="social-handle">bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://www.diigo.com/profile/bsportvin1" target="_blank" rel="noopener" class="social-card s-di reveal delay-3">
+        <div class="social-icon">🔖</div>
+        <div class="social-info"><div class="social-name">Diigo</div><div class="social-handle">bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://sites.google.com/view/bsportvin2" target="_blank" rel="noopener" class="social-card s-gs reveal delay-4">
+        <div class="social-icon">🌐</div>
+        <div class="social-info"><div class="social-name">Google Sites</div><div class="social-handle">bsportvin2</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://www.tumblr.com/bsportvin1" target="_blank" rel="noopener" class="social-card s-tb reveal delay-1">
+        <div class="social-icon">📝</div>
+        <div class="social-info"><div class="social-name">Tumblr</div><div class="social-handle">bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://medium.com/@bsportvin1" target="_blank" rel="noopener" class="social-card s-md reveal delay-2">
+        <div class="social-icon">✍️</div>
+        <div class="social-info"><div class="social-name">Medium</div><div class="social-handle">@bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://hashnode.com/@bsportvin1" target="_blank" rel="noopener" class="social-card s-hn reveal delay-3">
+        <div class="social-icon">💻</div>
+        <div class="social-info"><div class="social-name">Hashnode</div><div class="social-handle">@bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://about.me/bsportvin1" target="_blank" rel="noopener" class="social-card s-am reveal delay-4">
+        <div class="social-icon">👤</div>
+        <div class="social-info"><div class="social-name">About.me</div><div class="social-handle">bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://bsportvin1.bandcamp.com/album/bsportvin1" target="_blank" rel="noopener" class="social-card s-bc reveal delay-1">
+        <div class="social-icon">🎵</div>
+        <div class="social-info"><div class="social-name">Bandcamp</div><div class="social-handle">bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://bsportvin1.blogspot.com" target="_blank" rel="noopener" class="social-card s-bl reveal delay-2">
+        <div class="social-icon">📰</div>
+        <div class="social-info"><div class="social-name">Blogspot</div><div class="social-handle">bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://vi.gta5-mods.com/users/bsportvin1" target="_blank" rel="noopener" class="social-card s-gta reveal delay-3">
+        <div class="social-icon">🎯</div>
+        <div class="social-info"><div class="social-name">GTA5 Mods</div><div class="social-handle">bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://myspace.com/bsportvin1" target="_blank" rel="noopener" class="social-card s-ms reveal delay-4">
+        <div class="social-icon">🎶</div>
+        <div class="social-info"><div class="social-name">MySpace</div><div class="social-handle">bsportvin1</div></div>
+        <div class="social-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="https://bsport.vin/" class="footer-brand-logo">BSPORT</a>
+      <p>Nhà cái bsport — Nền tảng giải trí thể thao trực tuyến đẳng cấp hàng đầu Việt Nam, cam kết mang đến trải nghiệm cá cược minh bạch, công bằng và thú vị nhất.</p>
+      <div class="footer-social-icons">
+        <a href="https://www.instagram.com/bsportvin1" target="_blank" class="footer-si">📸</a>
+        <a href="https://www.youtube.com/@bsportvin1" target="_blank" class="footer-si">▶️</a>
+        <a href="https://twitter.com/bsportvin1" target="_blank" class="footer-si">𝕏</a>
+        <a href="https://www.twitch.tv/bsportvin1" target="_blank" class="footer-si">🎮</a>
+        <a href="https://medium.com/@bsportvin1" target="_blank" class="footer-si">✍️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Dịch Vụ</h4>
+      <ul class="footer-links">
+        <li><a href="#sportsbook">Thể Thao</a></li>
+        <li><a href="#casino">Live Casino</a></li>
+        <li><a href="#casino">Slot Games</a></li>
+        <li><a href="#casino">Card Games</a></li>
+        <li><a href="#promo">Khuyến Mãi Bsport</a></li>
       </ul>
-    </section>
-      <hr>
-    <section>
-      <h2>What's next?</h2>
-      <p>
-        You can clone this example and deploy it to Deno Deploy in just a few clicks
-        <a href="https://app.deno.com/new?clone=https://github.com/denoland/examples&path=hello-world"><img src="https://deno.com/button" alt="Deploy on Deno"/></a>
-      </p>
-      <ul>
-        <li>
-          <a href="https://docs.deno.com/examples">More examples in the Deno Docs</a>
-        </li>
-        <li>
-          <a href="https://deno.com/deploy">Deno Deploy Early Access</a>
-        </li>
+    </div>
+    <div class="footer-col">
+      <h4>Hỗ Trợ</h4>
+      <ul class="footer-links">
+        <li><a href="https://bsport.vin/">Link Vào Bsport</a></li>
+        <li><a href="#">Hướng Dẫn Nạp Tiền</a></li>
+        <li><a href="#">Hướng Dẫn Rút Tiền</a></li>
+        <li><a href="#">Chính Sách Bảo Mật</a></li>
+        <li><a href="#">Điều Khoản Dịch Vụ</a></li>
       </ul>
-    </section>
-    </main>
-    <hr>
-    <footer>
-      <section>
-      <ul class="flex-btwn">
-        <li>
-          <a href="https://deno.com">BlueSky</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Twitter</a>
-        </li>
-        <li>
-          <a href="https://deno.com">YouTube</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Newsletter</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Deno</a>
-        </li>
-      </ul>
-      </section>
-    </footer>
+    </div>
+    <div class="footer-col">
+      <h4>Liên Hệ</h4>
+      <div class="footer-contact-item">
+        <span class="contact-icon">📍</span>
+        <span class="contact-text">58 Tân Thới Nhì 9, Xuân Thới Sơn, Hồ Chí Minh, Việt Nam</span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="contact-icon">📞</span>
+        <span class="contact-text"><a href="tel:0338437051">0338437051</a></span>
+      </div>
+      <div class="footer-contact-item">
+        <span class="contact-icon">🌐</span>
+        <span class="contact-text"><a href="https://bsport.vin/" target="_blank">bsport.vin</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Bsport. Bảo lưu mọi quyền. Chỉ dành cho người trên 18 tuổi.</div>
+    <div class="footer-legal">
+      <a href="#">Bảo Mật</a>
+      <a href="#">Điều Khoản</a>
+      <a href="#">Cookie</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// CUSTOM CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx - 6 + 'px'; cursor.style.top = my - 6 + 'px'; });
+function animRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx - 18 + 'px'; ring.style.top = ry - 18 + 'px'; requestAnimationFrame(animRing); }
+animRing();
+document.querySelectorAll('a,button').forEach(el => { el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(1.8)'; ring.style.transform = 'scale(1.5)'; }); el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)'; }); });
+
+// NAV SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 50); });
+
+// HAMBURGER
+document.getElementById('hamburger').addEventListener('click', () => { document.getElementById('navLinks').classList.toggle('open'); });
+
+// PARTICLES CANVAS
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+const particles = [];
+for (let i = 0; i < 80; i++) particles.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*1.5+0.3, dx: (Math.random()-0.5)*0.4, dy: (Math.random()-0.5)*0.4, o: Math.random()*0.5+0.1, c: Math.random() > 0.5 ? '0,212,255' : '155,93,229' });
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(${p.c},${p.o})`; ctx.fill();
+    p.x += p.dx; p.y += p.dy;
+    if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// SCROLL REVEAL
+const revEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+revEls.forEach(el => revObs.observe(el));
+
+// COUNTER
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) { current = target; clearInterval(timer); }
+    if (target >= 1000000) el.textContent = (current / 1000000).toFixed(1) + 'Tr' + suffix;
+    else if (target >= 1000) el.textContent = (current / 1000).toFixed(1) + 'K' + suffix;
+    else el.textContent = Math.floor(current) + suffix;
+  }, 16);
+}
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); counterObs.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObs.observe(el));
+
+// SEC BAR ANIMATIONS
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.style.width = e.target.dataset.width; barObs.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('.sec-bar-fill').forEach(el => barObs.observe(el));
+
+// ODD BUTTONS ANIMATE
+document.querySelectorAll('.odd-btn').forEach(btn => {
+  setInterval(() => {
+    const base = parseFloat(btn.textContent);
+    if (!isNaN(base)) { const noise = (Math.random()-0.5)*0.1; btn.textContent = Math.max(1.01, base+noise).toFixed(2); }
+  }, 2000 + Math.random()*3000);
+});
+
+// Smooth scroll nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); document.getElementById('navLinks').classList.remove('open'); }
+  });
+});
+</script>
 </body>
 </html>
